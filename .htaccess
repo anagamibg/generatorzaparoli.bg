@@ -1,0 +1,57 @@
+<FilesMatch \.php$>
+        SetHandler proxy:fcgi://ekalkulatorbg-php84
+</FilesMatch>
+
+# Deny access to template
+<Files "_template.html">
+    Require all denied
+</Files>
+
+# Use index.php as the primary entry point
+DirectoryIndex index.php
+
+# Enable compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType application/x-font-ttf "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+# Cache control for static assets
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|css|ttf|woff2|svg|png|ico)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Rewrite rules
+RewriteEngine On
+
+# Static assets - serve directly
+RewriteRule ^assets/ - [L]
+RewriteRule ^api/ - [L]
+
+# Everything else goes to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.php [QSA,L]
