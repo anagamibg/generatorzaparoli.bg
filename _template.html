@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор за Пароли | Създай сигурна парола онлайн | GeneratorZaParoli.bg</title>
+    <meta name="description" content="Безплатен генератор за сигурни пароли на български. Създай уникални, криптографски сигурни пароли с едно кликване. Без регистрация, без изпращане на данни.">
+    <meta name="keywords" content="генератор за пароли, сигурна парола, random password generator, парола генератор, силна парола, онлайн генератор пароли">
+    <meta name="robots" content="index, follow">
+    <meta name="google-site-verification" content="SJ2fEtLnhIoiJRObOBGxPSpY_O4Jq6niQXWyrH_6axg" />
+    <meta name="author" content="GeneratorZaParoli.bg">
+    <meta name="language" content="bg">
+    <link rel="canonical" href="https://generatorzaparoli.bg/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Генератор за Пароли | GeneratorZaParoli.bg">
+    <meta property="og:description" content="Безплатен генератор за сигурни пароли. Създай уникални, криптографски сигурни пароли с едно кликване.">
+    <meta property="og:url" content="https://generatorzaparoli.bg/">
+    <meta property="og:site_name" content="GeneratorZaParoli.bg">
+    <meta property="og:locale" content="bg_BG">
+    <meta property="og:image" content="https://generatorzaparoli.bg/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Генератор за Пароли | GeneratorZaParoli.bg">
+    <meta name="twitter:description" content="Безплатен генератор за сигурни пароли на български. Криптографска случайност, без изпращане на данни.">
+    <meta name="twitter:image" content="https://generatorzaparoli.bg/assets/img/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+
+    <script src="https://cdn.kukie.io/s/389b82a5-0715-42e2-832e-405b36b1cc19/c.js" async></script>
+
+    <!-- Preconnect to external origins -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+
+    <!-- Preload critical fonts (Regular + Bold — most used) -->
+    <link rel="preload" href="/assets/fonts/Onest-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="/assets/fonts/Onest-Bold.ttf" as="font" type="font/ttf" crossorigin>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                fontFamily: { sans: ['Onest', 'system-ui', 'sans-serif'] },
+                animation: {
+                    'pulse-slow': 'pulse 3s ease-in-out infinite',
+                    'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                },
+                keyframes: {
+                    fadeInUp: {
+                        '0%': { opacity: '0', transform: 'translateY(20px)' },
+                        '100%': { opacity: '1', transform: 'translateY(0)' },
+                    },
+                },
+            }
+        }
+    }
+    </script>
+
+    <!-- FOUC prevention -->
+    <script>
+    (function(){var t=localStorage.getItem('gzp_theme');if(t==='dark'){document.documentElement.classList.add('dark')}})();
+    </script>
+
+    <link rel="stylesheet" href="/assets/css/style.css?v=4">
+
+    <!-- zxcvbn for password strength (deferred) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js" defer></script>
+
+    <!-- Schema: WebApplication -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "GeneratorZaParoli.bg - Генератор за Пароли",
+        "url": "https://generatorzaparoli.bg",
+        "description": "Безплатен онлайн генератор за сигурни пароли на български. Създай уникални, криптографски сигурни пароли с персонализирани настройки.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "browserRequirements": "HTML5, JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BGN" },
+        "inLanguage": "bg",
+        "featureList": "Генериране на случайни пароли, Оценка на сила на паролата, Копиране в клипборда, Тъмна/светла тема"
+    }
+    </script>
+
+    <!-- Schema: BreadcrumbList -->
+    <script type="application/ld+json">
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://generatorzaparoli.bg/" }] }
+    </script>
+
+    <!-- Schema: FAQPage -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            { "@type": "Question", "name": "Сигурен ли е този генератор за пароли?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Паролите се генерират изцяло в браузъра ви чрез Web Crypto API (crypto.getRandomValues), което осигурява криптографски сигурна случайност. Никакви данни не се изпращат към сървър." } },
+            { "@type": "Question", "name": "Колко дълга трябва да е една сигурна парола?", "acceptedAnswer": { "@type": "Answer", "text": "Препоръчваме минимум 12-16 символа. По-дългите пароли са експоненциално по-трудни за разбиване. За критични акаунти използвайте 20+ символа." } },
+            { "@type": "Question", "name": "Безплатен ли е генераторът?", "acceptedAnswer": { "@type": "Answer", "text": "Да, GeneratorZaParoli.bg е напълно безплатен. Не изисква регистрация, не показва реклами и не събира лични данни." } },
+            { "@type": "Question", "name": "Защо не трябва да използвам една и съща парола навсякъде?", "acceptedAnswer": { "@type": "Answer", "text": "Ако един сайт бъде хакнат, нападателите ще опитат същата парола и в другите ви акаунти. Уникалната парола за всеки акаунт ограничава щетите при изтичане на данни." } },
+            { "@type": "Question", "name": "Какво е ентропия на паролата?", "acceptedAnswer": { "@type": "Answer", "text": "Ентропията измерва непредвидимостта на паролата в битове. Колкото повече битове ентропия, толкова по-сигурна е паролата. Препоръчват се минимум 60 бита за обикновени акаунти и 80+ за критични." } },
+            { "@type": "Question", "name": "Мога ли да използвам генератора на телефон?", "acceptedAnswer": { "@type": "Answer", "text": "Да, генераторът е напълно адаптивен и работи перфектно на всички устройства — телефони, таблети и компютри." } },
+            { "@type": "Question", "name": "Какво е brute-force атака?", "acceptedAnswer": { "@type": "Answer", "text": "Brute-force атаката е метод, при който хакер изпробва систематично всички възможни комбинации от символи, докато отгатне паролата." } },
+            { "@type": "Question", "name": "Какво е dictionary атака?", "acceptedAnswer": { "@type": "Answer", "text": "Dictionary атаката използва списък с често срещани думи, фрази и познати пароли. Затова паролите от реални думи са уязвими." } },
+            { "@type": "Question", "name": "Какво е credential stuffing?", "acceptedAnswer": { "@type": "Answer", "text": "Credential stuffing е автоматизирана атака, при която хакери използват изтекли двойки имейл-парола от един сайт, за да влязат в акаунти на други платформи." } },
+            { "@type": "Question", "name": "Какво е мениджър за пароли и защо ми трябва?", "acceptedAnswer": { "@type": "Answer", "text": "Мениджърът за пароли съхранява всичките ви пароли в криптиран трезор, достъпен с една главна парола. Популярни опции са Bitwarden, 1Password и KeePass." } },
+            { "@type": "Question", "name": "Какво е двуфакторна автентикация (2FA)?", "acceptedAnswer": { "@type": "Answer", "text": "2FA добавя втори слой защита освен паролата — код от SMS, приложение или физически ключ. Дори хакер да знае паролата ви, без втория фактор няма да може да влезе." } },
+            { "@type": "Question", "name": "Запазват ли се генерираните пароли някъде?", "acceptedAnswer": { "@type": "Answer", "text": "Не. Паролите съществуват само в паметта на браузъра ви. Нищо не се записва на диска, в cookies или на сървър." } },
+            { "@type": "Question", "name": "Защо специалните символи правят паролата по-сигурна?", "acceptedAnswer": { "@type": "Answer", "text": "Специалните символи увеличават азбуката от която се избират знаци — от 26 варианта до над 90, което увеличава комбинациите експоненциално." } },
+            { "@type": "Question", "name": "Дължина или сложност — кое е по-важно?", "acceptedAnswer": { "@type": "Answer", "text": "И двете, но дължината има по-голямо значение. Парола от 20 малки букви е по-сигурна от 8-символна с всички типове знаци." } },
+            { "@type": "Question", "name": "Какво е фишинг и как да се предпазя?", "acceptedAnswer": { "@type": "Answer", "text": "Фишингът е измама, при която получавате имейл или съобщение, имитиращо легитимен сайт. Винаги проверявайте URL адреса." } },
+            { "@type": "Question", "name": "Какво е passphrase?", "acceptedAnswer": { "@type": "Answer", "text": "Passphrase е поредица от случайни думи. Тя е по-лесна за запомняне и може да е много сигурна благодарение на дължината си." } },
+            { "@type": "Question", "name": "Как да проверя дали паролата ми е изтекла?", "acceptedAnswer": { "@type": "Answer", "text": "Използвайте сайта Have I Been Pwned (haveibeenpwned.com), за да проверите дали имейлът ви фигурира в известни изтичания на данни." } },
+            { "@type": "Question", "name": "Какво е Web Crypto API?", "acceptedAnswer": { "@type": "Answer", "text": "Web Crypto API е вграден стандарт в браузърите, който предоставя криптографски функции за генериране на истински случайни числа." } },
+            { "@type": "Question", "name": "Как да запомня толкова много различни пароли?", "acceptedAnswer": { "@type": "Answer", "text": "Използвайте мениджър за пароли, който ги помни вместо вас. Трябва да запомните само една силна главна парола." } }
+        ]
+    }
+    </script>
+
+    <!-- Schema: HowTo -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "Как да генерирам сигурна парола",
+        "description": "Ръководство за генериране на сигурна парола с GeneratorZaParoli.bg",
+        "step": [
+            { "@type": "HowToStep", "name": "Настрой параметрите", "text": "Избери дължина на паролата, типове символи и брой пароли за генериране." },
+            { "@type": "HowToStep", "name": "Генерирай паролите", "text": "Натисни бутона 'Генерирай' за създаване на криптографски сигурни пароли." },
+            { "@type": "HowToStep", "name": "Копирай и използвай", "text": "Копирай желаната парола с един клик и я използвай в акаунта си." }
+        ]
+    }
+    </script>
+</head>
+<body class="font-sans bg-[#f4f5f7] dark:bg-[#0f172a] text-slate-700 dark:text-slate-300 min-h-screen flex flex-col antialiased overflow-x-hidden">
+
+    <!-- Background blobs -->
+    <div class="blob-bg fixed inset-0 z-[1] overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="blob blob--one"></div>
+        <div class="blob blob--two"></div>
+        <div class="blob blob--three"></div>
+        <div class="blob blob--four"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl border-b border-slate-200/60 dark:border-slate-700/60">
+        <div class="max-w-6xl mx-auto px-5 flex items-center justify-between h-14">
+            <a href="/" class="flex items-center no-underline">
+                <span class="text-[15px] font-bold text-slate-800 dark:text-slate-100 tracking-tight">GeneratorZaParoli<span class="text-slate-400 dark:text-slate-500 font-medium">.bg</span></span>
+            </a>
+            <nav class="flex items-center gap-1">
+                <a href="#generator" class="hidden sm:inline-block px-3 py-1.5 text-[13px] font-medium text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 rounded-md transition-colors">Генератор</a>
+                <a href="#tips" class="hidden sm:inline-block px-3 py-1.5 text-[13px] font-medium text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 rounded-md transition-colors">Съвети</a>
+                <a href="#faq" class="hidden sm:inline-block px-3 py-1.5 text-[13px] font-medium text-slate-500 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 rounded-md transition-colors">FAQ</a>
+                <button id="themeToggle" class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors ml-1" aria-label="Превключи тема" title="Превключи тема">
+                    <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative pt-6 pb-4 sm:pt-10 sm:pb-6 z-[2]">
+        <div class="text-center mx-auto px-4 sm:px-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 rounded-full mb-3 sm:mb-4 animate-fade-in-up">
+                <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <span class="text-[11px] sm:text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">100% сигурни пароли</span>
+            </div>
+            <h1 id="heroTitle" class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-slate-50 mb-2 sm:mb-3 leading-[1.1] tracking-tight animate-fade-in-up max-w-3xl mx-auto">
+                Генератор за <span class="bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-teal-300 bg-clip-text text-transparent">Пароли</span>
+            </h1>
+            <p class="text-sm sm:text-lg text-slate-500 dark:text-slate-300 max-w-lg mx-auto mb-4 sm:mb-6 leading-relaxed animate-fade-in-up" style="animation-delay:.1s">
+                Създай сигурни, уникални пароли с криптографска случайност. Без регистрация, без изпращане на данни.
+            </p>
+        </div>
+    </section>
+
+    <!-- PASSWORD GENERATOR -->
+    <div class="flex flex-col items-center -mt-1 sm:-mt-2 px-3 sm:px-5 mb-6 sm:mb-8 relative z-[3] scroll-mt-20" id="generator">
+        <section class="glass-card-outer w-full max-w-6xl shadow-xl shadow-slate-900/[0.04] dark:shadow-slate-950/[0.3] animate-fade-in-up" aria-label="Генератор за пароли" style="animation-delay:.15s">
+            <div class="glass-card-inner">
+                <div class="relative z-[1]">
+                    <div class="flex flex-col lg:flex-row gap-5 lg:gap-6">
+
+                        <!-- LEFT: Settings -->
+                        <div class="lg:w-[380px] flex-shrink-0">
+                            <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                Настройки
+                            </h2>
+
+                            <!-- Password length -->
+                            <div class="mb-3">
+                                <label class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Дължина на паролата</span>
+                                    <input type="number" id="lengthNumber" class="w-16 px-2 py-1 bg-slate-50/80 dark:bg-slate-700/80 border border-slate-200 dark:border-slate-600 rounded-lg text-sm font-bold text-slate-800 dark:text-slate-100 text-center outline-none focus:border-emerald-400 dark:focus:border-emerald-500 transition-colors" value="16" min="4" max="128">
+                                </label>
+                                <input type="range" id="lengthSlider" class="password-slider w-full" min="4" max="128" value="16">
+                                <div class="flex justify-between text-[10px] text-slate-300 dark:text-slate-600 mt-1">
+                                    <span>4</span>
+                                    <span>32</span>
+                                    <span>64</span>
+                                    <span>128</span>
+                                </div>
+                            </div>
+
+                            <!-- Character types -->
+                            <div class="mb-3">
+                                <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Типове символи</span>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <label class="pw-checkbox flex items-center gap-2 px-2.5 py-2 bg-slate-50/60 dark:bg-slate-700/40 border border-slate-200/80 dark:border-slate-600/50 rounded-lg cursor-pointer transition-all hover:border-emerald-300 dark:hover:border-emerald-600">
+                                        <input type="checkbox" id="optUpper" checked class="pw-check accent-emerald-500 w-3.5 h-3.5 rounded">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-200">Главни букви</div>
+                                            <div class="text-[10px] text-slate-400 dark:text-slate-500">A-Z</div>
+                                        </div>
+                                    </label>
+                                    <label class="pw-checkbox flex items-center gap-2 px-2.5 py-2 bg-slate-50/60 dark:bg-slate-700/40 border border-slate-200/80 dark:border-slate-600/50 rounded-lg cursor-pointer transition-all hover:border-emerald-300 dark:hover:border-emerald-600">
+                                        <input type="checkbox" id="optLower" checked class="pw-check accent-emerald-500 w-3.5 h-3.5 rounded">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-200">Малки букви</div>
+                                            <div class="text-[10px] text-slate-400 dark:text-slate-500">a-z</div>
+                                        </div>
+                                    </label>
+                                    <label class="pw-checkbox flex items-center gap-2 px-2.5 py-2 bg-slate-50/60 dark:bg-slate-700/40 border border-slate-200/80 dark:border-slate-600/50 rounded-lg cursor-pointer transition-all hover:border-emerald-300 dark:hover:border-emerald-600">
+                                        <input type="checkbox" id="optDigits" checked class="pw-check accent-emerald-500 w-3.5 h-3.5 rounded">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-200">Цифри</div>
+                                            <div class="text-[10px] text-slate-400 dark:text-slate-500">0-9</div>
+                                        </div>
+                                    </label>
+                                    <label class="pw-checkbox flex items-center gap-2 px-2.5 py-2 bg-slate-50/60 dark:bg-slate-700/40 border border-slate-200/80 dark:border-slate-600/50 rounded-lg cursor-pointer transition-all hover:border-emerald-300 dark:hover:border-emerald-600">
+                                        <input type="checkbox" id="optSymbols" checked class="pw-check accent-emerald-500 w-3.5 h-3.5 rounded">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-200">Символи</div>
+                                            <div class="text-[10px] text-slate-400 dark:text-slate-500">!@#$%</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Extra options -->
+                            <div class="mb-3">
+                                <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Допълнителни</span>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <label class="pw-checkbox flex items-center gap-2 px-2.5 py-2 bg-slate-50/60 dark:bg-slate-700/40 border border-slate-200/80 dark:border-slate-600/50 rounded-lg cursor-pointer transition-all hover:border-emerald-300 dark:hover:border-emerald-600">
+                                        <input type="checkbox" id="optExcludeSimilar" class="pw-check accent-emerald-500 w-3.5 h-3.5 rounded">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-200">Без подобни</div>
+                                            <div class="text-[10px] text-slate-400 dark:text-slate-500">l, 1, I, O, 0</div>
+                                        </div>
+                                    </label>
+                                    <label class="pw-checkbox flex items-center gap-2 px-2.5 py-2 bg-slate-50/60 dark:bg-slate-700/40 border border-slate-200/80 dark:border-slate-600/50 rounded-lg cursor-pointer transition-all hover:border-emerald-300 dark:hover:border-emerald-600">
+                                        <input type="checkbox" id="optExcludeAmbiguous" class="pw-check accent-emerald-500 w-3.5 h-3.5 rounded">
+                                        <div class="flex-1 min-w-0">
+                                            <div class="text-xs font-medium text-slate-700 dark:text-slate-200">Без неясни</div>
+                                            <div class="text-[10px] text-slate-400 dark:text-slate-500">{}[]()/\</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Password count -->
+                            <div class="mb-3">
+                                <label class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Брой пароли</span>
+                                </label>
+                                <select id="passwordCount" class="w-full px-3.5 py-2.5 bg-slate-50/80 dark:bg-slate-700/80 border border-slate-200 dark:border-slate-600 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-400 dark:focus:border-emerald-500 transition-colors cursor-pointer appearance-none bg-no-repeat bg-[length:16px] bg-[right_12px_center]" style="background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22 fill=%22%2394a3b8%22><path fill-rule=%22evenodd%22 d=%22M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z%22 clip-rule=%22evenodd%22/></svg>')">
+                                    <option value="1">1 парола</option>
+                                    <option value="3">3 пароли</option>
+                                    <option value="5" selected>5 пароли</option>
+                                    <option value="10">10 пароли</option>
+                                    <option value="20">20 пароли</option>
+                                    <option value="50">50 пароли</option>
+                                    <option value="100">100 пароли</option>
+                                </select>
+                            </div>
+
+                            <!-- Generate button -->
+                            <button id="generateBtn" class="generate-btn w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 active:scale-[0.98] flex items-center justify-center gap-2 mt-1">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                                Генерирай пароли
+                            </button>
+
+                            <!-- Entropy info -->
+                            <div id="entropyInfo" class="mt-3 text-center text-[11px] text-slate-400 dark:text-slate-500 hidden">
+                                <span id="entropyBits"></span> бита ентропия &bull; <span id="entropyPool"></span> възможни символа
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: Results -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between mb-3">
+                                <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                    Генерирани пароли
+                                </h2>
+                                <button id="copyAllBtn" class="copy-all-btn inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg text-slate-500 dark:text-slate-400 text-xs font-medium cursor-pointer transition-all hover:bg-slate-50 dark:hover:bg-slate-600 hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-500 hidden">
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                    <span class="copy-all-text">Копирай всички</span>
+                                </button>
+                            </div>
+
+                            <!-- Password list -->
+                            <div id="passwordList" class="space-y-2 max-h-[500px] overflow-y-auto pr-1 custom-scrollbar">
+                                <!-- Placeholder -->
+                                <div class="flex items-center justify-center py-12 sm:py-16 text-slate-300 dark:text-slate-600">
+                                    <div class="text-center">
+                                        <svg class="w-12 h-12 mx-auto mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
+                                        <p class="text-sm font-medium">Натисни "Генерирай" за създаване на пароли</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- RATING (below generator) -->
+    <div class="px-3 sm:px-5 mb-6 sm:mb-8 relative z-[3]">
+        <section class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-center gap-4 py-3">
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Оценете генератора:</span>
+                <div id="ratingStars" class="flex gap-1">
+                    <button class="stars__star text-2xl text-slate-300 dark:text-slate-600 transition-all duration-200 hover:scale-110 cursor-pointer" data-score="1" aria-label="1 звезда">&#9733;</button>
+                    <button class="stars__star text-2xl text-slate-300 dark:text-slate-600 transition-all duration-200 hover:scale-110 cursor-pointer" data-score="2" aria-label="2 звезди">&#9733;</button>
+                    <button class="stars__star text-2xl text-slate-300 dark:text-slate-600 transition-all duration-200 hover:scale-110 cursor-pointer" data-score="3" aria-label="3 звезди">&#9733;</button>
+                    <button class="stars__star text-2xl text-slate-300 dark:text-slate-600 transition-all duration-200 hover:scale-110 cursor-pointer" data-score="4" aria-label="4 звезди">&#9733;</button>
+                    <button class="stars__star text-2xl text-slate-300 dark:text-slate-600 transition-all duration-200 hover:scale-110 cursor-pointer" data-score="5" aria-label="5 звезди">&#9733;</button>
+                </div>
+                <div id="ratingInfo" class="text-[11px] text-slate-400 dark:text-slate-500">Зареждане...</div>
+                <div id="ratingThank" class="hidden text-xs font-medium text-emerald-600 dark:text-emerald-400">Благодарим!</div>
+            </div>
+            <!-- AggregateRating schema injected by JS -->
+            <script type="application/ld+json" id="ratingSchema"></script>
+        </section>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 w-full relative z-[2]">
+
+        <!-- PASSWORD STRENGTH CHECKER -->
+        <div class="py-10 sm:py-14 px-3 sm:px-5 scroll-mt-20" id="strengthChecker">
+            <section class="max-w-3xl mx-auto">
+                <div class="text-center mb-6 sm:mb-8 section-animate">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/50 rounded-full mb-3">
+                        <svg class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <span class="text-[11px] sm:text-xs font-semibold text-blue-700 dark:text-blue-300 uppercase tracking-wider">Анализатор на пароли</span>
+                    </div>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight mb-2">Провери силата на паролата</h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-md mx-auto">Въведи парола, за да видиш колко е сигурна и колко време е нужно за разбиването й</p>
+                </div>
+                <div class="glass-card-outer shadow-lg shadow-slate-900/[0.06] dark:shadow-slate-950/[0.3] section-animate">
+                    <div class="glass-card-inner !p-6 sm:!p-8">
+                        <div class="relative z-[1]">
+                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wider">Въведете парола</label>
+                            <div class="relative mb-5">
+                                <input type="text" id="strengthInput" class="w-full px-5 py-4 pr-14 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-600 rounded-2xl text-lg font-mono font-semibold text-slate-900 dark:text-slate-50 placeholder-slate-300 dark:placeholder-slate-500 outline-none transition-all focus:border-blue-500 dark:focus:border-blue-400 focus:ring-4 focus:ring-blue-100 dark:focus:ring-blue-900/50 shadow-sm" placeholder="Въведи парола за проверка..." autocomplete="off" spellcheck="false">
+                                <button id="strengthToggleVis" class="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all" aria-label="Покажи/скрий парола">
+                                    <svg class="w-5 h-5 eye-open" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    <svg class="w-5 h-5 eye-closed hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+                                </button>
+                            </div>
+                            <!-- Strength meter -->
+                            <div id="strengthResult" class="hidden">
+                                <div class="flex gap-1.5 mb-4">
+                                    <div class="strength-segment h-3 flex-1 rounded-full bg-slate-200 dark:bg-slate-700 transition-all duration-500"></div>
+                                    <div class="strength-segment h-3 flex-1 rounded-full bg-slate-200 dark:bg-slate-700 transition-all duration-500"></div>
+                                    <div class="strength-segment h-3 flex-1 rounded-full bg-slate-200 dark:bg-slate-700 transition-all duration-500"></div>
+                                    <div class="strength-segment h-3 flex-1 rounded-full bg-slate-200 dark:bg-slate-700 transition-all duration-500"></div>
+                                </div>
+                                <div class="flex items-center justify-between mb-4 bg-slate-50 dark:bg-slate-800/80 rounded-xl px-4 py-3 border border-slate-100 dark:border-slate-700">
+                                    <span id="strengthLabel" class="text-base font-extrabold"></span>
+                                    <span id="strengthTime" class="text-sm font-medium text-slate-500 dark:text-slate-400"></span>
+                                </div>
+                                <div id="strengthTips" class="space-y-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- WHAT IS A SECURE PASSWORD -->
+        <div class="py-8 sm:py-12 px-3 sm:px-5">
+            <section class="max-w-6xl mx-auto section-animate">
+                <div class="text-center mb-5 sm:mb-7">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight mb-2">Какво представлява сигурната парола?</h2>
+                    <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">Сигурната парола е тази, която е практически невъзможна за отгатване или разбиване чрез съвременните методи за атака</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card-outer">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2 text-center">
+                                <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Достатъчно дълга</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Минимум 12 символа за обикновени акаунти и 16+ за критични. Всеки допълнителен символ увеличава трудността за разбиване експоненциално — парола от 16 символа е милиарди пъти по-сигурна от 8-символна.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-outer">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2 text-center">
+                                <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Разнообразни символи</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Комбинация от главни и малки букви, цифри и специални символи. Само малки букви дават 26 варианта на позиция, а с всички типове — над 90, което увеличава комбинациите драстично.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-outer">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2 text-center">
+                                <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Без лични данни</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Без имена, рождени дати, телефони или адреси. Хакерите първо проверяват информация от социалните мрежи. Дори замени като @ вместо "a" са отдавна в речниците за атаки.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-outer">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2 text-center">
+                                <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-purple-50 dark:bg-purple-950/40 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Напълно уникална</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Различна парола за всеки акаунт. При изтичане на данни от един сайт, нападателите автоматично тестват същата комбинация навсякъде. Повторението е най-големият риск.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- TIPS -->
+        <div class="py-8 sm:py-12 px-3 sm:px-5 scroll-mt-20" id="tips">
+            <section class="max-w-6xl mx-auto">
+                <div class="text-center mb-5 sm:mb-7 section-animate">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight mb-2">Съвети за сигурност на паролите</h2>
+                    <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">Основни практики за защита на вашите онлайн акаунти от неоторизиран достъп</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card-outer section-animate">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Уникална парола за всеки акаунт</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Никога не използвайте една и съща парола на повече от едно място. При изтичане на данни от един сайт, хакерите автоматично тестват същите имейл-парола комбинации на стотици други платформи. С уникална парола за всеки акаунт компрометирането на един не засяга останалите.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-outer section-animate">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2">
+                                <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h13M3 8h9m-9 4h9m5-4v12m0 0l-4-4m4 4l4-4"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Минимум 12-16 символа</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">По-дългите пароли са по-сигурни. Парола от 8 символа може да бъде разбита за часове, докато 16-символна парола с всички типове знаци ще отнеме милиони години. За банкови и имейл акаунти препоръчваме 20+ символа.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-outer section-animate">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2">
+                                <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/40 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6z"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Смесвай типове символи</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Комбинирайте главни и малки букви, цифри и специални знаци. Само малки букви дават 26 варианта на позиция, а с всички типове — над 90, което увеличава ентропията и броя на комбинациите драстично.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-outer section-animate">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2">
+                                <div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Избягвай лична информация</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Не използвайте имена, рождени дати или телефонни номера. Хакерите първо проверяват публична информация от социалните мрежи. Дори замени като "P@ssw0rd" отдавна са в речниците за атаки и не предлагат реална защита.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-outer section-animate">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Сменяй при съмнение</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Сменяйте паролата незабавно при съмнение за изтичане на данни или пробив в сигурността. За критични акаунти като банка и имейл — профилактична смяна на всеки 6-12 месеца. Използвайте haveibeenpwned.com за проверка.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-outer section-animate">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2">
+                                <div class="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-950/40 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Използвай мениджър за пароли</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Password manager като Bitwarden (безплатен), 1Password или KeePass съхранява паролите ви в криптиран трезор. Трябва да запомните само една главна парола, а мениджърът автоматично попълва останалите при вход.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-outer section-animate">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Активирай 2FA навсякъде</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Двуфакторната автентикация добавя втори слой защита — код от приложение (Google Authenticator, Authy) или физически ключ. Дори хакер да знае паролата ви, без втория фактор достъпът е невъзможен.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card-outer section-animate">
+                        <div class="glass-card-inner">
+                            <div class="relative z-[1] p-2">
+                                <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/40 flex items-center justify-center mb-3">
+                                    <svg class="w-5 h-5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+                                </div>
+                                <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1.5">Внимавай за фишинг</h3>
+                                <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Фишингът е измама чрез фалшиви имейли или сайтове, имитиращи легитимни услуги. Дори най-силната парола не помага, ако я въведете на фалшив сайт. Винаги проверявайте URL адреса преди да въвеждате данни.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- HOW IT WORKS -->
+        <div class="py-8 sm:py-12 px-3 sm:px-5">
+            <section class="max-w-4xl mx-auto">
+                <div class="text-center mb-5 sm:mb-7 section-animate">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight mb-2">Как работи генераторът?</h2>
+                    <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">Три прости стъпки до сигурна парола</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 section-animate">
+                    <div class="text-center">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/25">
+                            <span class="text-xl font-extrabold text-white">1</span>
+                        </div>
+                        <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1">Настрой параметрите</h3>
+                        <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Избери дължина, типове символи и брой пароли за генериране.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-400 flex items-center justify-center shadow-lg shadow-blue-500/25">
+                            <span class="text-xl font-extrabold text-white">2</span>
+                        </div>
+                        <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1">Генерирай с 1 клик</h3>
+                        <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Натисни бутона и получи криптографски сигурни пароли мигновено.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-400 flex items-center justify-center shadow-lg shadow-purple-500/25">
+                            <span class="text-xl font-extrabold text-white">3</span>
+                        </div>
+                        <h3 class="text-[15px] font-bold text-slate-800 dark:text-slate-100 mb-1">Копирай и използвай</h3>
+                        <p class="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">Копирай избраната парола с един клик и я използвай в акаунта си.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- FAQ -->
+        <div class="py-8 sm:py-12 px-3 sm:px-5 scroll-mt-20" id="faq">
+            <section class="max-w-3xl mx-auto">
+                <div class="text-center mb-5 sm:mb-7 section-animate">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight mb-2">Често задавани въпроси</h2>
+                    <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">Всичко, което трябва да знаете за генериране и управление на сигурни пароли</p>
+                </div>
+                <div class="space-y-3 section-animate" id="faqAccordion">
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Сигурен ли е този генератор за пароли?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Да, напълно сигурен е. Паролите се генерират изцяло във вашия браузър чрез Web Crypto API (crypto.getRandomValues), което осигурява криптографски сигурна случайност. Никакви данни не се изпращат към сървър — всичко остава на вашето устройство.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Колко дълга трябва да е една сигурна парола?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Препоръчваме минимум 12-16 символа за обикновени акаунти. За критични акаунти (банка, имейл) използвайте 20+ символа. Всеки допълнителен символ увеличава сигурността експоненциално — парола от 16 символа с всички типове е около 10<sup>14</sup> пъти по-сигурна от 8-символна.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Безплатен ли е генераторът?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Да, GeneratorZaParoli.bg е напълно безплатен за използване. Не се изисква регистрация, не се показват реклами и не се събират лични данни. Можете да генерирате неограничен брой пароли.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Защо не трябва да използвам една и съща парола навсякъде?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Ако един сайт бъде хакнат, нападателите получават достъп до вашата парола. Ако тя е една и съща за множество акаунти, всички те стават уязвими — атака, известна като credential stuffing. С уникална парола за всеки акаунт, компрометирането на един не засяга останалите.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Какво е ентропия на паролата?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Ентропията измерва непредвидимостта на паролата в битове. По-висока ентропия означава по-сигурна парола. Препоръчителният минимум е 60 бита за обикновени акаунти и 80+ бита за критични. Парола от 16 символа с букви, цифри и знаци има около 105 бита ентропия.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Мога ли да използвам генератора на мобилно устройство?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Да, генераторът е напълно адаптивен (responsive) и работи перфектно на всички устройства — телефони, таблети и компютри.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Какво е brute-force атака?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Brute-force атаката е метод, при който хакер изпробва систематично всички възможни комбинации от символи, докато отгатне паролата. При кратки и прости пароли това може да отнеме секунди, а при дълги и сложни — милиони години.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Какво е dictionary атака?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Dictionary атаката използва списък с често срещани думи, фрази и познати пароли (като "password123", "qwerty"). Затова паролите от реални думи са уязвими, а случайно генерираните — не.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Какво е credential stuffing?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Credential stuffing е автоматизирана атака, при която хакери използват изтекли двойки имейл-парола от един сайт, за да влязат в акаунти на други платформи. Защитата е проста — уникална парола за всеки акаунт.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Какво е мениджър за пароли и защо ми трябва?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Мениджърът за пароли е софтуер, който съхранява всичките ви пароли в криптиран "трезор", достъпен с една главна парола. Популярни опции са Bitwarden (безплатен), 1Password и KeePass. Така можете да имате уникална сложна парола за всеки акаунт без да ги помните наизуст.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Какво е двуфакторна автентикация (2FA)?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">2FA добавя втори слой защита освен паролата — обикновено код от SMS, приложение (Google Authenticator, Authy) или физически ключ (YubiKey). Дори хакер да знае паролата ви, без втория фактор няма да може да влезе.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Запазват ли се генерираните пароли някъде?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Не. Паролите съществуват само в паметта на браузъра ви, докато страницата е отворена. Нищо не се записва на диска, в cookies или на сървър. При затваряне или презареждане на страницата те изчезват безвъзвратно.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Защо специалните символи правят паролата по-сигурна?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Специалните символи увеличават "азбуката" от която се избират знаци. Само малки букви дават 26 варианта на позиция, а с главни букви, цифри и символи — над 90. Това увеличава броя на комбинациите експоненциално.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Дължина или сложност — кое е по-важно?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">И двете са важни, но дължината има по-голямо значение. Парола от 20 малки букви е по-сигурна от 8-символна с всички типове знаци. Идеалният вариант е комбинация от дължина и разнообразие — 16+ символа с всички типове.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Какво е фишинг и как да се предпазя?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Фишингът е измама, при която получавате имейл или съобщение, което имитира легитимен сайт и ви кара да въведете паролата си. Дори най-силната парола не помага при фишинг. Винаги проверявайте URL адреса и не кликайте на подозрителни линкове.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Колко често трябва да сменям паролите си?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">При силна уникална парола и активна 2FA не е нужно да я сменяте постоянно. Сменяйте незабавно при: съмнение за изтичане на данни, уведомление от сайта за пробив, или ако сте споделили паролата. За критични акаунти (банка, имейл) — на всеки 6-12 месеца.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Какво е passphrase и по-сигурна ли е от парола?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Passphrase е поредица от случайни думи (напр. "коня-батерия-скрепка-лампа"). Тя е по-лесна за запомняне и може да е много сигурна благодарение на дължината си. Passphrase от 4-5 случайни думи (20+ символа) предлага отлична сигурност.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Как да проверя дали паролата ми е изтекла?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Използвайте сайта Have I Been Pwned (haveibeenpwned.com), за да проверите дали имейлът ви фигурира в известни изтичания на данни. Ако е — сменете паролите за засегнатите акаунти незабавно и активирайте 2FA.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Защо е важно да не записвам паролите на лепящи бележки?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Физическите бележки могат да бъдат видяни от колеги, посетители или да бъдат фотографирани. Вместо това използвайте мениджър за пароли, който криптира данните и ги защитава с главна парола или биометрични данни.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Мога ли да вярвам на вградения в браузъра генератор за пароли?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Вградените генератори в Chrome, Firefox и Safari са надеждни, но обикновено предлагат по-малко настройки. Нашият генератор ви дава пълен контрол — дължина, типове символи, изключване на подобни знаци и генериране на множество пароли наведнъж.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Какво означава "избягвай подобни символи"?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Подобни символи са тези, които визуално приличат един на друг: малко "l" и цифра "1", главно "I" и "|", главно "O" и цифра "0". Изключването им е полезно, когато ще трябва да прочетете или препишете паролата на ръка.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Защо паролата "P@ssw0rd!" не е сигурна?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Въпреки че съдържа главни букви, цифри и символи, тя е базирана на често срещана дума с предвидими замени (a→@, o→0). Тези "leet speak" модификации отдавна са включени в списъците за dictionary атаки и не осигуряват реална защита.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Кои са най-често използваните пароли, които трябва да избягвам?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Избягвайте: "123456", "password", "qwerty", "abc123", "111111", "admin" и подобни. Също така — имена, рождени дати, телефонни номера и имена на домашни любимци. Тези пароли се разбиват за по-малко от секунда.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Какво е Web Crypto API?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Web Crypto API е вграден стандарт в браузърите, който предоставя криптографски функции. Методът crypto.getRandomValues() генерира истински случайни числа на ниво операционна система, което ги прави непредвидими и подходящи за генериране на пароли.</div></div></div>
+                    <div class="faq-item glass-card-outer !p-0 overflow-hidden border-[3px] border-slate-200/80 dark:border-slate-700/80"><button class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left" aria-expanded="false"><span class="text-[15px] font-semibold text-slate-800 dark:text-slate-100 pr-4">Как да запомня толкова много различни пароли?</span><svg class="faq-chevron w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-content"><div class="px-5 pb-4 text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">Не е нужно! Използвайте мениджър за пароли, който ги помни вместо вас. Трябва да запомните само една силна главна парола. Мениджърът автоматично попълва паролите при вход в сайтовете.</div></div></div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl border-t border-slate-200/50 dark:border-slate-700/50 py-6 sm:py-8 mt-auto relative z-[2]">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5">
+            <!-- Top: Logo + "browser gen" badge + socials -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-5 pb-4 border-b border-slate-200/60 dark:border-slate-700/60">
+                <div class="text-center sm:text-left">
+                    <div class="flex items-center gap-2 justify-center sm:justify-start">
+                        <div class="w-7 h-7 bg-emerald-600 dark:bg-emerald-500 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <span class="text-sm font-bold text-slate-700 dark:text-slate-200">GeneratorZaParoli<span class="text-slate-400 dark:text-slate-500 font-medium">.bg</span></span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Създадено от <a href="https://anagami.bg" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 transition-colors font-medium no-underline">Anagami Digital Accounting</a></p>
+                </div>
+                <div class="flex gap-2">
+                    <a href="https://www.facebook.com/anagami.bg/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-8 h-8 flex items-center justify-center bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-500 transition-all">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/company/anagami-bg/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 flex items-center justify-center bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-500 transition-all">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/anagami.bg/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 flex items-center justify-center bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-500 transition-all">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <!-- Middle: Links + badge + copyright -->
+            <div class="flex flex-col items-center pt-3 gap-2">
+                <div class="flex flex-wrap gap-3 items-center text-xs">
+                    <a href="/privacy" class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">Защита на личните данни</a>
+                    <span class="text-slate-300 dark:text-slate-600">|</span>
+                    <a href="https://www.anagami.bg/kontakti/" target="_blank" rel="noopener noreferrer" class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">Контакти</a>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/40 rounded-full">
+                    <svg class="w-3 h-3 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <span class="text-[11px] font-medium text-emerald-700 dark:text-emerald-300">Паролите се генерират изцяло в браузъра ви</span>
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">&copy; <script>document.write(new Date().getFullYear())</script> generatorzaparoli.bg</div>
+            </div>
+            <!-- Partner links -->
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-5 mt-2.5 pt-2.5 border-t border-slate-200/60 dark:border-slate-700/60">
+                <a href="https://e-fakturi.bg" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">e-fakturi.bg</a>
+                <a href="https://e-pdf.bg" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">e-pdf.bg</a>
+                <a href="https://e-kalkulator.bg" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">e-kalkulator.bg</a>
+                <a href="https://e-dokumenti.bg" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">e-dokumenti.bg</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/app.min.js?v=4" defer></script>
+
+    <!-- Google Analytics (deferred to avoid render blocking) -->
+    <script>
+    window.addEventListener('load', function() {
+        var s = document.createElement('script');
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-EHB499S6EV';
+        s.async = true;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-EHB499S6EV');
+    });
+    </script>
+</body>
+</html>
